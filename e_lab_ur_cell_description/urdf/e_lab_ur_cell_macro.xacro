@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:include filename="$(find ur_description)/urdf/ur_macro.xacro"/>
+  <xacro:include filename="$(find schunk_gripper_description)/urdf/egp64_gripper_macro.xacro"/>
+  <xacro:include filename="$(find e_lab_ur_cell_description)/urdf/materials.xacro"/>
+  <xacro:include filename="$(find e_lab_ur_cell_description)/urdf/e_lab_structure_macro.xacro"/>
+  <xacro:include filename="$(find e_lab_ur_cell_description)/urdf/schunk_egu50_block_fingers.xacro"/>
+
+  <xacro:macro name="e_lab_ur_cell" params="
+    parent
+    *origin
+    ur_type
+    gripper_type:='egu50'
+    gripper_rotation:=0.0
+    joint_limits_parameters_file
+    kinematics_parameters_file
+    physical_parameters_file
+    visual_parameters_file
+    ">
+
+    <link name="cell_origin"/>
+    <joint name="cell_origin_joint" type="fixed">
+      <xacro:insert_block name="origin"/>
+      <parent link="${parent}"/>
+      <child link="cell_origin"/>
+    </joint>
+
+    <xacro:e_lab_structure parent="cell_origin">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:e_lab_structure>
+
+    <!-- PLACEHOLDER, not measured: the UR base at the centre of the tabletop, turned 180 degrees
+         as in simple_ur_cell. The table link is the centre of the 0.88 m high table box. -->
+    <link name="robot_mount"/>
+    <joint name="robot_mount_joint" type="fixed">
+      <parent link="table"/>
+      <child link="robot_mount"/>
+      <origin xyz="0 0 0.44" rpy="0 0 ${pi}"/>
+    </joint>
+
+    <xacro:ur_robot
+      name="${ur_type}"
+      tf_prefix=""
+      parent="robot_mount"
+      joint_limits_parameters_file="${joint_limits_parameters_file}"
+      kinematics_parameters_file="${kinematics_parameters_file}"
+      physical_parameters_file="${physical_parameters_file}"
+      visual_parameters_file="${visual_parameters_file}">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:ur_robot>
+
+    <!-- Rotate around the flange X (tool) axis before applying the model alignment. -->
+    <link name="gripper_mount"/>
+    <joint name="gripper_mount_joint" type="fixed">
+      <parent link="flange"/>
+      <child link="gripper_mount"/>
+      <origin xyz="0 0 0" rpy="${gripper_rotation} 0 0"/>
+    </joint>
+
+    <xacro:if value="${gripper_type == 'egu50'}">
+      <xacro:schunk-egu50-block-fingers parent_link="gripper_mount" use_mimic="true">
+        <origin xyz="0.005 0 0" rpy="0 ${pi/2} 0"/>
+      </xacro:schunk-egu50-block-fingers>
+    </xacro:if>
+
+    <xacro:if value="${gripper_type == 'egp64'}">
+      <xacro:schunk-egp64-with-fingers parent_link="gripper_mount">
+        <origin xyz="0.005 0 0" rpy="0 ${pi/2} 0"/>
+      </xacro:schunk-egp64-with-fingers>
+    </xacro:if>
+  </xacro:macro>
+</robot>
