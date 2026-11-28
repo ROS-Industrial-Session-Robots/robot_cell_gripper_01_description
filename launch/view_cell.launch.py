@@ -11,12 +11,12 @@ def generate_launch_description():
     gripper_type = LaunchConfiguration("gripper_type")
     gripper_rotation = LaunchConfiguration("gripper_rotation")
 
-    package_share = FindPackageShare("e_lab_ur_cell_description")
+    package_share = FindPackageShare("robot_cell_gripper_01_description")
     description_file = PathJoinSubstitution(
-        [package_share, "urdf", "e_lab_ur_cell.urdf.xacro"]
+        [package_share, "urdf", "robot_cell_gripper_01.urdf.xacro"]
     )
     rviz_config = PathJoinSubstitution(
-        [package_share, "rviz", "e_lab_ur_cell.rviz"]
+        [package_share, "rviz", "robot_cell_gripper_01.rviz"]
     )
 
     robot_description = ParameterValue(

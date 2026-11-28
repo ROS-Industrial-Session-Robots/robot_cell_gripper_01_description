@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(e_lab_ur_cell_description)
+project(robot_cell_gripper_01_description)
 
 find_package(ament_cmake REQUIRED)
 

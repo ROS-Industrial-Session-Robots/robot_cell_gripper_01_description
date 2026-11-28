@@ -1,4 +1,4 @@
-# e_lab_ur_cell_description
+# robot_cell_gripper_01_description
 
 A ROS 2 description of the E-lab workcell containing:
 
@@ -12,14 +12,14 @@ simulation configuration. The collision shapes of the cell structure are the sam
 
 **The robot position is a placeholder.** The UR base is at the centre of the tabletop, turned
 180 degrees. Measure the real mounting pose and update `robot_mount_joint` in
-`urdf/e_lab_ur_cell_macro.xacro`.
+`urdf/robot_cell_gripper_01_macro.xacro`.
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `urdf/e_lab_ur_cell.urdf.xacro` | Top-level file with the arguments |
-| `urdf/e_lab_ur_cell_macro.xacro` | The cell: structure, robot and gripper |
+| `urdf/robot_cell_gripper_01.urdf.xacro` | Top-level file with the arguments |
+| `urdf/robot_cell_gripper_01_macro.xacro` | The cell: structure, robot and gripper |
 | `urdf/schunk_egu50_block_fingers.xacro` | EGU50 with block fingers, from `simple_ur_cell_description` |
 | `urdf/materials.xacro` | Material colours the EGP64 needs, from `simple_ur_cell_description` |
 
@@ -36,7 +36,7 @@ The description reuses models from these packages:
 Build and source the workspace, then run:
 
 ```bash
-ros2 launch e_lab_ur_cell_description view_cell.launch.py
+ros2 launch robot_cell_gripper_01_description view_cell.launch.py
 ```
 
 Use the Joint State Publisher window to move the robot, the doors and the gripper.
@@ -44,7 +44,7 @@ Use the Joint State Publisher window to move the robot, the doors and the grippe
 The robot model can be changed with the `ur_type` argument:
 
 ```bash
-ros2 launch e_lab_ur_cell_description view_cell.launch.py ur_type:=ur10e
+ros2 launch robot_cell_gripper_01_description view_cell.launch.py ur_type:=ur10e
 ```
 
 Supported values are `ur3`, `ur3e`, `ur5`, `ur5e`, `ur10`, `ur10e`, `ur16e`,
@@ -53,7 +53,7 @@ Supported values are `ur3`, `ur3e`, `ur5`, `ur5e`, `ur10`, `ur10e`, `ur16e`,
 Select the Schunk EGP64 instead of the default EGU50 with:
 
 ```bash
-ros2 launch e_lab_ur_cell_description view_cell.launch.py gripper_type:=egp64
+ros2 launch robot_cell_gripper_01_description view_cell.launch.py gripper_type:=egp64
 ```
 
 The supported `gripper_type` values are `egu50` and `egp64`.
