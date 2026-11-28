@@ -4,8 +4,10 @@ A ROS 2 description of the E-lab workcell containing:
 
 - the cell structure: table, four pillars, fixed side panels and a top frame;
 - four doors on revolute joints;
-- a Universal Robots arm (UR5e by default); and
+- a Universal Robots arm (UR5e by default);
 - a Schunk EGU50 (default) or EGP64 gripper mounted on the robot flange.
+
+![Robot cell gripper 01](doc/robot_cell_gripper_01.png)
 
 The package does not include cameras, a tool changer, MoveIt configuration, controllers or
 simulation configuration. The collision shapes of the cell structure are the same as its visual shapes.
@@ -30,6 +32,18 @@ The description reuses models from these packages:
 - `cell_01_description` (the cell structure and door joints)
 - `ur_description`
 - `schunk_gripper_description`
+
+## Install
+
+From the workspace root, import the source dependencies listed in `dependencies.repos`,
+install the system dependencies with rosdep, then build:
+
+```bash
+vcs import src < src/robot_cell_gripper_01_description/dependencies.repos
+rosdep install --from-paths src --ignore-src -y
+colcon build --packages-up-to robot_cell_gripper_01_description
+source install/setup.bash
+```
 
 ## View in RViz
 
