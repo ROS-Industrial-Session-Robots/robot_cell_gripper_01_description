@@ -20,8 +20,6 @@ simulation configuration. The collision shapes of the cell structure are the sam
 |---|---|
 | `urdf/e_lab_ur_cell.urdf.xacro` | Top-level file with the arguments |
 | `urdf/e_lab_ur_cell_macro.xacro` | The cell: structure, robot and gripper |
-| `urdf/e_lab_structure_macro.xacro` | The cell structure and door joints, exported by the frame editor |
-| `urdf/e_lab_structure.urdf.xacro` | The structure on its own, exported with the macro |
 | `urdf/schunk_egu50_block_fingers.xacro` | EGU50 with block fingers, from `simple_ur_cell_description` |
 | `urdf/materials.xacro` | Material colours the EGP64 needs, from `simple_ur_cell_description` |
 
@@ -29,6 +27,7 @@ simulation configuration. The collision shapes of the cell structure are the sam
 
 The description reuses models from these packages:
 
+- `cell_01_description` (the cell structure and door joints)
 - `ur_description`
 - `schunk_gripper_description`
 
